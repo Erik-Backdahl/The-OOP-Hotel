@@ -1,4 +1,5 @@
 ﻿using System;
+using TheOOPHotel;
 
 namespace MyApp
 {
@@ -7,26 +8,28 @@ namespace MyApp
         static void Main(string[] args)
         {
             bool isRunning = true;
+            List<HotelBooking> bookings = new List<HotelBooking>();
+
             while (isRunning)
             {
                 Console.WriteLine("Hej och välkommen till OOP Hotell! Vänligen gör ett val i menyn:");
-                Console.WriteLine("[1] Ny Bokning\n[2] Ändra Bokning\n[3]Sök efter Bokning\n[4] Avsluta");
+                Console.WriteLine("[1] Ny Bokning\n[2] Ändra Bokning\n[3] Sök efter Bokning\n[4] Avsluta");
 
                 //Anropa int-input metod här för felhantering
-                string? input = Console.ReadLine();
+                int input = ValidateInput.ValidateInt();
 
                 switch (input)
                 {
-                    case "1":
-                        //Metodanrop för ny bokning
+                    case 1:
+                        bookings.Add(Endpoints.NewGuest());
                         break;
-                    case "2":
+                    case 2:
                         //Metodanrop för Ändra Bokning
                         break;
-                    case "3":
-                        //Metodnrop eller logik för sökning
+                    case 3:
+                        HotelBooking.SeacrhBookings(bookings);
                         break;
-                    case "4":
+                    case 4:
                         isRunning = false;
                         break;
                     default:

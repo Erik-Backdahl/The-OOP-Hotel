@@ -9,7 +9,7 @@ namespace TheOOPHotel
 {
     public class HotelBooking
     {
-        public string GuestName {  get; set; }
+        public string GuestName { get; set; }
 
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
@@ -34,6 +34,14 @@ namespace TheOOPHotel
             Console.WriteLine($"Staying for: {LengthOfTheStayInDays} days");
             Console.WriteLine($"Checking out at: {EndDate}");
 
+        }
+
+        public static void SeacrhBookings(List <HotelBooking> bookings )
+        {
+            for (int i = 0; i < bookings.Count; i++)
+            {
+                Console.WriteLine($"[{i+1}] {bookings[i].GuestName}");
+            }
         }
 
     }
