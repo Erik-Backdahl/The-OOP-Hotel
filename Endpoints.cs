@@ -1,10 +1,18 @@
 using TheOOPHotel;
 class Endpoints
 {
-    public static HotelBooking NewGuest()
+    public static HotelBooking RegisterNewPerson()
     {
-        Console.WriteLine("Ange ditt namn: ");
-        string? guestName = ValidateInput.ValidateString();
+        string name = ValidateInput.ValidateString();
+        string email = ValidateInput.ValidateString();
+        string phoneNumber = ValidateInput.ValidateString();
+
+        var Person = new Person(name, email, phoneNumber);
+        return NewGuest(Person);
+    }
+    public static HotelBooking NewGuest(Person incomingPerson)
+    {
+        string? guestName = incomingPerson.Name;
 
         Console.WriteLine("När vill du checka in? ");
         var startDate = ValidateInput.ValidateDateTime();
