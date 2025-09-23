@@ -1,4 +1,5 @@
 ﻿using System;
+using TheOOPHotel;
 
 namespace MyApp
 {
@@ -6,7 +7,9 @@ namespace MyApp
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello World!");
+            var HotelBooking = new HotelBooking("Johan", DateTime.Now,5);
+            HotelBooking.CalculateEndDate();
+            HotelBooking.PrintBooking();
         }
     }
 }

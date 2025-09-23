@@ -1,0 +1,40 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace TheOOPHotel
+{
+    public class HotelBooking
+    {
+        public string GuestName {  get; set; }
+
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public int LengthOfTheStayInDays { get; set; }
+
+        public HotelBooking(string guestName, DateTime startDate, int lengthOfTheStayInDays)
+        {
+            GuestName = guestName;
+            StartDate = startDate;
+            LengthOfTheStayInDays = lengthOfTheStayInDays;
+
+        }
+        public void CalculateEndDate()
+        {
+            EndDate = StartDate.AddDays(LengthOfTheStayInDays);
+
+        }
+        public void PrintBooking()
+        {
+            Console.WriteLine($"Name of guest: {GuestName}");
+            Console.WriteLine($"Checking at: {StartDate}");
+            Console.WriteLine($"Staying for: {LengthOfTheStayInDays} days");
+            Console.WriteLine($"Checking out at: {EndDate}");
+
+        }
+
+    }
+}
