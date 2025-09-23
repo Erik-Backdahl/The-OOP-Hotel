@@ -24,7 +24,7 @@ namespace MyApp
                         bookings.Add(Endpoints.RegisterNewPerson());
                         break;
                     case 2:
-                        HotelBooking.DisplayBookings(bookings);
+                        HotelBooking.EditBooking(bookings);
                         break;
                     case 3:
                         HotelBooking.DisplayBookings(bookings);

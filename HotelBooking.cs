@@ -48,14 +48,10 @@ namespace TheOOPHotel
         }
         public static int SeacrhBookings(List<HotelBooking> bookings)
         {
-
-
             bool isSearching = true;
             int input = 0;
             while (isSearching)
             {
-
-
                 input = ValidateInput.ValidateInt();
                 if (input > 0 && input <= bookings.Count + 1)
                 {
@@ -68,14 +64,47 @@ namespace TheOOPHotel
                     Console.WriteLine("Felaktig inmatning, försök igen");
                 }
 
-
             }
             return input - 1;
         }
+
         public static void EditBooking(List<HotelBooking> bookings)
         {
             DisplayBookings(bookings);
-        }
+            int input = SeacrhBookings(bookings);
+
+
+            bool hasStopped = false;
+
+            while (!hasStopped)
+            {
+                Console.WriteLine("Vad vill du ändra?\n[1] Namn\n[2] Incheckning\n[3] Antal Dagar\n[4] Inga Fler Ändringar");
+                int selection = ValidateInput.ValidateInt();
+
+                switch (selection)
+                {
+                    case 1:
+                        Console.Write("Nytt Namn:");
+                        bookings[input].GuestName = ValidateInput.ValidateString();
+                        break;
+                    case 2:
+                        Console.Write("Nytt incheckningsdatum: ");
+                        bookings[input].StartDate = ValidateInput.ValidateDateTime();
+                        break;
+                    case 3:
+                        Console.Write("Nytt Antal Dagar: ");
+                        bookings[input].LengthOfTheStayInDays = ValidateInput.ValidateInt();
+                        break;
+                    case 4:
+                        hasStopped = true;
+                        break;
+                    default:
+                        Console.WriteLine("Felaktig inmatning, försök igen");
+                        break;
+                }
+
+            }
+        } 
 
         public void CalculateCostOfStay()
         {
