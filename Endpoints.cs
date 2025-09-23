@@ -3,8 +3,11 @@ class Endpoints
 {
     public static HotelBooking RegisterNewPerson()
     {
+        Console.WriteLine("skriv in ditt namn");
         string name = ValidateInput.ValidateString();
+        Console.WriteLine("Skriv in din email");
         string email = ValidateInput.ValidateString();
+        Console.WriteLine("Skriv in ditt telefonnummer");
         string phoneNumber = ValidateInput.ValidateString();
 
         var Person = new Person(name, email, phoneNumber);
