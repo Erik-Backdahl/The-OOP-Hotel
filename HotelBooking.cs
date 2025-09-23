@@ -36,12 +36,44 @@ namespace TheOOPHotel
 
         }
 
-        public static void SeacrhBookings(List <HotelBooking> bookings )
+        public static void DisplayBookings(List<HotelBooking> bookings)
         {
+            Console.WriteLine("Välj en bokning");
             for (int i = 0; i < bookings.Count; i++)
             {
-                Console.WriteLine($"[{i+1}] {bookings[i].GuestName}");
+                Console.WriteLine($"[{i + 1}] {bookings[i].GuestName}");
+
             }
+        }
+        public static int SeacrhBookings(List<HotelBooking> bookings)
+        {
+
+
+            bool isSearching = true;
+            int input = 0;
+            while (isSearching)
+            {
+
+
+                input = ValidateInput.ValidateInt();
+                if (input > 0 && input <= bookings.Count + 1)
+                {
+                    isSearching = false;
+                    bookings[input - 1].PrintBooking();
+
+                }
+                else
+                {
+                    Console.WriteLine("Felaktig inmatning, försök igen");
+                }
+
+
+            }
+            return input - 1;
+        }
+        public static void EditBooking(List<HotelBooking> bookings)
+        {
+            DisplayBookings(bookings);
         }
 
     }

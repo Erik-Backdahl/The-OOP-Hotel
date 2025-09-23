@@ -24,9 +24,10 @@ namespace MyApp
                         bookings.Add(Endpoints.NewGuest());
                         break;
                     case 2:
-                        //Metodanrop för Ändra Bokning
+                        HotelBooking.DisplayBookings(bookings);
                         break;
                     case 3:
+                        HotelBooking.DisplayBookings(bookings);
                         HotelBooking.SeacrhBookings(bookings);
                         break;
                     case 4:
