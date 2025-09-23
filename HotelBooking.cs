@@ -9,7 +9,7 @@ namespace TheOOPHotel
 {
     public class HotelBooking
     {
-        public string GuestName { get; set; }
+        public string GuestName {  get; set; }
 
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
@@ -35,6 +35,7 @@ namespace TheOOPHotel
             Console.WriteLine($"Checking out at: {EndDate}");
 
         }
+
 
         public static void DisplayBookings(List<HotelBooking> bookings)
         {
@@ -74,6 +75,11 @@ namespace TheOOPHotel
         public static void EditBooking(List<HotelBooking> bookings)
         {
             DisplayBookings(bookings);
+        }
+
+        public void CalculateCostOfStay()
+        {
+            Console.WriteLine($"The cost of your stay is {100 * LengthOfTheStayInDays}");
         }
 
     }
