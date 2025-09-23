@@ -21,10 +21,10 @@ namespace MyApp
                 switch (input)
                 {
                     case 1:
-                        bookings.Add(Endpoints.NewGuest());
+                        bookings.Add(Endpoints.RegisterNewPerson());
                         break;
                     case 2:
-                        HotelBooking.DisplayBookings(bookings);
+                        HotelBooking.EditBooking(bookings);
                         break;
                     case 3:
                         HotelBooking.DisplayBookings(bookings);
