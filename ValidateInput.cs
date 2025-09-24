@@ -30,11 +30,11 @@ public class ValidateInput
 
         }
     }
-    public static DateTime ValidateDateTime()
+    public static DateOnly ValidateDateTime()
     {
         while (true)
         {
-            if (DateTime.TryParse(Console.ReadLine(), out DateTime time))
+            if (DateOnly.TryParse(Console.ReadLine(), out DateOnly time))
             {
                 return time;
             }

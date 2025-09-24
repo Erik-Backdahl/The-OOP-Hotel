@@ -23,7 +23,7 @@ class Endpoints
         Console.WriteLine("Hur länge vill du stanna? ");
         int numberOfDays = ValidateInput.ValidateInt();
 
-        Console.WriteLine($"Ditt namn är {guestName} du vill checka in {startDate:d} och du vill stanna i {numberOfDays} dagar stämmer det? (ja/nej)");
+        //Console.WriteLine($"Ditt namn är {guestName} du vill checka in {startDate:d} och du vill stanna i {numberOfDays} dagar stämmer det? (ja/nej)");
         return new HotelBooking(guestName, startDate, numberOfDays);
     }
 }

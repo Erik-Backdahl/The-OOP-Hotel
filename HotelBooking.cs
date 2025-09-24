@@ -11,20 +11,21 @@ namespace TheOOPHotel
     {
         public string GuestName {  get; set; }
 
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
+        public DateOnly StartDate { get; set; }
+        public DateOnly EndDate { get; set; }
         public int LengthOfTheStayInDays { get; set; }
 
-        public HotelBooking(string guestName, DateTime startDate, int lengthOfTheStayInDays)
+        public HotelBooking(string guestName, DateOnly startDate, int lengthOfTheStayInDays)
         {
             GuestName = guestName;
             StartDate = startDate;
             LengthOfTheStayInDays = lengthOfTheStayInDays;
+            EndDate = CalculateEndDate();
 
         }
-        public void CalculateEndDate()
+        public DateOnly CalculateEndDate()
         {
-            EndDate = StartDate.AddDays(LengthOfTheStayInDays);
+            return StartDate.AddDays(LengthOfTheStayInDays);
 
         }
         public void PrintBooking()
@@ -90,10 +91,12 @@ namespace TheOOPHotel
                     case 2:
                         Console.Write("Nytt incheckningsdatum: ");
                         bookings[input].StartDate = ValidateInput.ValidateDateTime();
+                        bookings[input].EndDate = bookings[input].CalculateEndDate();
                         break;
                     case 3:
                         Console.Write("Nytt Antal Dagar: ");
                         bookings[input].LengthOfTheStayInDays = ValidateInput.ValidateInt();
+                        bookings[input].EndDate = bookings[input].CalculateEndDate();
                         break;
                     case 4:
                         hasStopped = true;
